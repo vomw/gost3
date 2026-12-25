@@ -3,16 +3,16 @@ name: goreleaser
 on:
   push:
     # run only against tags
-    tags:
-      - 'v*'
+    # tags:
+    #   - 'v*'
 
 permissions:
   contents: write
 
 # Never cancel an in-flight release; only de-dupe a re-pushed tag.
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+# concurrency:
+#   group: ${{ github.workflow }}-${{ github.ref }}
+#   cancel-in-progress: false
 
 jobs:
   goreleaser:
